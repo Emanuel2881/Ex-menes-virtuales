@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modo Party</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      min-height:100vh;
+      background:
+        radial-gradient(circle at top left, #dbeafe 0%, transparent 30%),
+        radial-gradient(circle at bottom right, #bfdbfe 0%, transparent 28%),
+        linear-gradient(135deg, #e0f2fe, #f8fafc, #dbeafe);
+      color:#1e293b;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:24px;
+    }
+
+    .box{
+      width:min(860px, 100%);
+      background: rgba(255,255,255,0.92);
+      border-radius:28px;
+      padding:30px;
+      box-shadow:0 18px 45px rgba(30,41,59,0.12);
+      border:1px solid rgba(255,255,255,0.85);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero{
+      text-align:center;
+      margin-bottom:24px;
+    }
+
+    .hero h1{
+      color:#1e3a8a;
+      margin-bottom:10px;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+    }
+
+    .hero p{
+      color:#475569;
+      line-height:1.7;
+      max-width:650px;
+      margin:0 auto;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap:18px;
+      margin-bottom:18px;
+    }
+
+    .section{
+      background:#f8fafc;
+      border:1px solid #dbeafe;
+      border-radius:20px;
+      padding:20px;
+      box-shadow:0 8px 24px rgba(37,99,235,0.05);
+    }
+
+    .section.full{
+      grid-column:1 / -1;
+    }
+
+    .section h2{
+      color:#1d4ed8;
+      margin-bottom:14px;
+      font-size:1.15rem;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-bottom:12px;
+    }
+
+    .field label{
+      font-size:0.95rem;
+      color:#334155;
+      font-weight:bold;
+    }
+
+    input,
+    select{
+      width:100%;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid #cbd5e1;
+      font-size:1rem;
+      background:white;
+      transition:0.2s ease;
+    }
+
+    input:focus,
+    select:focus{
+      outline:none;
+      border-color:#2563eb;
+      box-shadow:0 0 0 4px rgba(37,99,235,0.12);
+    }
+
+    .btn-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:8px;
+    }
+
+    button{
+      border:none;
+      background:#2563eb;
+      color:white;
+      padding:12px 18px;
+      border-radius:14px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.2s ease;
+    }
+
+    button:hover{
+      background:#1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary{
+      background:#0ea5e9;
+    }
+
+    .btn-secondary:hover{
+      background:#0284c7;
+    }
+
+    .btn-danger{
+      background:#dc2626;
+    }
+
+    .btn-danger:hover{
+      background:#b91c1c;
+    }
+
+    .mensaje{
+      margin:18px 0;
+      padding:14px 16px;
+      border-radius:16px;
+      background:#eff6ff;
+      color:#1e40af;
+      text-align:center;
+      font-weight:bold;
+      display:none;
+      line-height:1.7;
+      border:1px solid #bfdbfe;
+    }
+
+    .info-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap:12px;
+      margin-top:10px;
+    }
+
+    .info-card{
+      background:white;
+      border:1px solid #dbeafe;
+      border-radius:16px;
+      padding:14px;
+      box-shadow:0 4px 14px rgba(30,64,175,0.05);
+    }
+
+    .info-card span{
+      display:block;
+      font-size:0.9rem;
+      color:#64748b;
+      margin-bottom:6px;
+      font-weight:bold;
+    }
+
+    .info-card strong{
+      color:#0f172a;
+      font-size:1rem;
+      line-height:1.5;
+      word-break:break-word;
+    }
+
+    .mini-note{
+      margin-top:10px;
+      font-size:0.93rem;
+      color:#64748b;
+      line-height:1.6;
+    }
+
+    .back{
+      display:inline-block;
+      margin-top:8px;
+      text-decoration:none;
+      color:#1d4ed8;
+      font-weight:bold;
+    }
+
+    .back:hover{
+      text-decoration:underline;
+    }
+
+    @media (max-width: 640px){
+      .box{
+        padding:20px;
+      }
+
+      button{
+        width:100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="hero">
+      <h1>Modo Party 🎉</h1>
+      <p>
+        Crea una sala o únete con un código para hacer el mismo examen con otra persona,
+        con inicio sincronizado y cronómetro universal.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="section">
+        <h2>Tu perfil</h2>
+
+        <div class="field">
+          <label for="nombre">Tu nombre</label>
+          <input type="text" id="nombre" placeholder="Ej. Pepito">
+        </div>
+
+        <p class="mini-note">
+          Tu nombre se guarda automáticamente. Si refrescas la página, seguirá apareciendo.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2>Unirse a sala</h2>
+
+        <div class="field">
+          <label for="codigo">Código de sala</label>
+          <input type="text" id="codigo" placeholder="Ej. ABCD" maxlength="10">
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="unirseSala()">Unirse</button>
+        </div>
+      </div>
+
+      <div class="section full">
+        <h2>Crear sala</h2>
+        <div class="btn-row">
+          <button onclick="crearSala()">Crear sala</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mensaje" id="mensaje"></div>
+
+    <div class="section" id="infoSala" style="display:none;">
+      <h2>Sala actual</h2>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <span>Código</span>
+          <strong id="salaCodigo">-</strong>
+        </div>
+
+        <div class="info-card">
+          <span>Estado</span>
+          <strong id="salaEstado">-</strong>
+        </div>
+
+        <div class="info-card">
+          <span>Jugador 1</span>
+          <strong id="jugador1Nombre">-</strong>
+        </div>
+
+        <div class="info-card">
+          <span>Jugador 2</span>
+          <strong id="jugador2Nombre">-</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="seleccionExamen" style="display:none;">
+      <h2>Seleccionar examen</h2>
+
+      <div class="grid" style="margin-bottom:0;">
+        <div>
+          <div class="field">
+            <label for="materiaSelect">Materia</label>
+            <select id="materiaSelect">
+              <option value="">Selecciona una materia</option>
+              <option value="biologia">Biología</option>
+              <option value="quimica">Química</option>
+              <option value="numerica">Numérica</option>
+              <option value="verbal">Verbal</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div class="field">
+            <label for="examenSelect">Examen</label>
+            <select id="examenSelect">
+              <option value="">Selecciona un examen</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="duracionInput">Tiempo universal en minutos</label>
+        <input type="number" id="duracionInput" min="1" max="300" placeholder="Ej. 20">
+      </div>
+
+      <div class="btn-row">
+        <button onclick="guardarSeleccion()">Guardar selección</button>
+      </div>
+
+      <p id="seleccionActual" style="margin-top:14px; color:#475569; font-weight:bold;"></p>
+      <p class="mini-note">
+        Este tiempo será el cronómetro universal del modo party para ambos jugadores.
+      </p>
+    </div>
+
+    <div class="section" id="accionesSala" style="display:none;">
+      <h2>Acciones</h2>
+
+      <div class="btn-row">
+        <button onclick="marcarListo()">Estoy listo</button>
+        <button id="btnIniciar" onclick="iniciarExamen()" style="display:none;">Iniciar examen 🚀</button>
+        <button class="btn-danger" onclick="salirSala()">Salir de sala</button>
+      </div>
+
+      <p id="estadoListos" style="margin-top:14px; color:#475569; font-weight:bold; line-height:1.6;"></p>
+    </div>
+
+    <a class="back" href="../index.html">⬅ Volver al inicio</a>
+  </div>
+
+  <script type="module">
+    import { db } from "./firebase-config.js";
+    import { ref, set, get, update, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    let codigoSalaActual = "";
+    let jugadorActual = "";
+    let contadorIntervalo = null;
+    let redirigido = false;
+    let ultimaSalaEscuchada = "";
+
+    const LS_NOMBRE = "partyNombre";
+    const LS_CODIGO = "partyCodigoSala";
+    const LS_JUGADOR = "partyJugador";
+
+    const examenesPorMateria = {
+  biologia: [
+    { nombre: "Examen 1", ruta: "../data/bio-examen1.html" },
+    { nombre: "Examen 2", ruta: "../data/bio-examen2.html" },
+    { nombre: "Examen 3", ruta: "../data/bio-examen3.html" },
+    { nombre: "Examen 4", ruta: "../data/bio-examen4.html" },
+    { nombre: "Examen 5", ruta: "../data/bio-examen5.html" },
+    { nombre: "Examen 6", ruta: "../data/bio-examen6.html" },
+    { nombre: "Examen 7", ruta: "../data/bio-examen7.html" },
+    { nombre: "Examen 8", ruta: "../data/bio-examen8.html" },
+    { nombre: "Examen 9", ruta: "../data/bio-examen9.html" },
+    { nombre: "Examen 10", ruta: "../data/bio-examen10.html" }
+  ],
+
+  quimica: [
+    { nombre: "Examen 1", ruta: "../data/quimica-examen1.html" },
+    { nombre: "Examen 2", ruta: "../data/quimica-examen2.html" },
+    { nombre: "Examen 3", ruta: "../data/quimica-examen3.html" },
+    { nombre: "Examen 4", ruta: "../data/quimica-examen4.html" },
+    { nombre: "Examen 5", ruta: "../data/quimica-examen5.html" },
+    { nombre: "Examen 6", ruta: "../data/quimica-examen6.html" },
+    { nombre: "Examen 7", ruta: "../data/quimica-examen7.html" },
+    { nombre: "Examen 8", ruta: "../data/quimica-examen8.html" },
+    { nombre: "Examen 9", ruta: "../data/quimica-examen9.html" },
+    { nombre: "Nomenclatura", ruta: "../data/nomenclatura.html" },
+    { nombre: "Clase Nomenclatura", ruta: "../data/clase-nomenclatura.html" },
+    { nombre: "Estequiometría", ruta: "../data/estequiometria.html" }
+  ],
+
+  numerica: [
+    { nombre: "Examen 1", ruta: "../data/numerica-examen1.html" },
+    { nombre: "Examen 2", ruta: "../data/numerica-examen2.html" },
+    { nombre: "Examen 3", ruta: "../data/numerica-examen3.html" },
+    { nombre: "Examen 4", ruta: "../data/numerica-examen4.html" },
+    { nombre: "Examen 5", ruta: "../data/numerica-examen5.html" },
+    { nombre: "Examen 6", ruta: "../data/numerica-examen6.html" },
+    { nombre: "Examen 7", ruta: "../data/numerica-examen7.html" },
+    { nombre: "Examen 8", ruta: "../data/numerica-examen8.html" },
+    { nombre: "Examen 9", ruta: "../data/numerica-examen9.html" },
+    { nombre: "Factor N", ruta: "../data/numerica-factorN.html" }
+  ],
+
+  verbal: [
+    { nombre: "Examen 1", ruta: "../data/verbal-examen1.html" },
+    { nombre: "Examen 2", ruta: "../data/verbal-examen2.html" },
+    { nombre: "Examen 3", ruta: "../data/verbal-examen3.html" },
+    { nombre: "Examen 4", ruta: "../data/verbal-examen4.html" },
+    { nombre: "Examen 5", ruta: "../data/verbal-examen5.html" },
+    { nombre: "Examen 6", ruta: "../data/verbal-examen6.html" },
+    { nombre: "Examen 7", ruta: "../data/verbal-examen7.html" },
+    { nombre: "Examen 8", ruta: "../data/verbal-examen8.html" },
+    { nombre: "Examen 9", ruta: "../data/verbal-examen9.html" },
+    { nombre: "Examen 10", ruta: "../data/verbal-examen10.html" }
+  ]
+};
+
+    function generarCodigo() {
+      const letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+      let codigo = "";
+      for (let i = 0; i < 4; i++) {
+        codigo += letras.charAt(Math.floor(Math.random() * letras.length));
+      }
+      return codigo;
+    }
+
+    function mostrarMensaje(texto) {
+      const mensaje = document.getElementById("mensaje");
+      mensaje.style.display = "block";
+      mensaje.innerHTML = texto;
+    }
+
+    function guardarNombreLocal() {
+      const nombre = document.getElementById("nombre").value.trim();
+      localStorage.setItem(LS_NOMBRE, nombre);
+    }
+
+    function guardarSesionLocal() {
+      localStorage.setItem(LS_CODIGO, codigoSalaActual || "");
+      localStorage.setItem(LS_JUGADOR, jugadorActual || "");
+    }
+
+    function limpiarSesionLocal() {
+      localStorage.removeItem(LS_CODIGO);
+      localStorage.removeItem(LS_JUGADOR);
+    }
+
+    function cargarDatosLocales() {
+      const nombreGuardado = localStorage.getItem(LS_NOMBRE) || "";
+      const codigoGuardado = localStorage.getItem(LS_CODIGO) || "";
+
+      document.getElementById("nombre").value = nombreGuardado;
+      document.getElementById("codigo").value = codigoGuardado;
+    }
+
+    function limpiarEstadoLocalUI() {
+      document.getElementById("infoSala").style.display = "none";
+      document.getElementById("seleccionExamen").style.display = "none";
+      document.getElementById("accionesSala").style.display = "none";
+      document.getElementById("btnIniciar").style.display = "none";
+      document.getElementById("estadoListos").textContent = "";
+      document.getElementById("seleccionActual").textContent = "";
+      document.getElementById("materiaSelect").value = "";
+      document.getElementById("duracionInput").value = "";
+      document.getElementById("examenSelect").innerHTML = '<option value="">Selecciona un examen</option>';
+    }
+
+    function limpiarEstadoSalaCompleto() {
+      codigoSalaActual = "";
+      jugadorActual = "";
+      redirigido = false;
+      ultimaSalaEscuchada = "";
+
+      if (contadorIntervalo) {
+        clearInterval(contadorIntervalo);
+        contadorIntervalo = null;
+      }
+
+      limpiarSesionLocal();
+      limpiarEstadoLocalUI();
+    }
+
+    function cargarExamenes() {
+      const materia = document.getElementById("materiaSelect").value;
+      const examenSelect = document.getElementById("examenSelect");
+
+      examenSelect.innerHTML = '<option value="">Selecciona un examen</option>';
+
+      if (!materia || !examenesPorMateria[materia]) return;
+
+      examenesPorMateria[materia].forEach((examen, index) => {
+        const option = document.createElement("option");
+        option.value = index;
+        option.textContent = examen.nombre;
+        examenSelect.appendChild(option);
+      });
+    }
+
+    function mostrarSala(datosSala) {
+      document.getElementById("infoSala").style.display = "block";
+      document.getElementById("accionesSala").style.display = "block";
+      document.getElementById("seleccionExamen").style.display = "block";
+
+      const jugador1 = datosSala.jugadores?.jugador1 || null;
+      const jugador2 = datosSala.jugadores?.jugador2 || null;
+
+      document.getElementById("salaCodigo").textContent = datosSala.codigo || "-";
+      document.getElementById("salaEstado").textContent = datosSala.estado || "-";
+
+      document.getElementById("jugador1Nombre").textContent =
+        jugador1 ? `${jugador1.nombre} ${jugador1.listo ? "✅" : "⏳"}` : "-";
+
+      document.getElementById("jugador2Nombre").textContent =
+        jugador2 ? `${jugador2.nombre} ${jugador2.listo ? "✅" : "⏳"}` : "Esperando jugador...";
+
+      if (datosSala.seleccion) {
+        const minutos = datosSala.timer?.duracion ? Math.floor(datosSala.timer.duracion / 60) : "-";
+        document.getElementById("seleccionActual").textContent =
+          `Materia: ${datosSala.seleccion.materia} | Examen: ${datosSala.seleccion.examen} | Tiempo: ${minutos} min`;
+      } else {
+        document.getElementById("seleccionActual").textContent =
+          "Todavía no se ha seleccionado ningún examen.";
+      }
+
+      if (datosSala.estado === "finalizado") {
+        document.getElementById("estadoListos").textContent =
+          "Esta sala ya terminó. Puedes salir o crear otra.";
+        document.getElementById("btnIniciar").style.display = "none";
+        return;
+      }
+
+      const ambosListos = jugador1?.listo && jugador2?.listo;
+      const haySeleccion = !!datosSala.seleccion;
+      const hayTimer = !!datosSala.timer?.duracion;
+
+      if (ambosListos && haySeleccion && hayTimer) {
+        document.getElementById("estadoListos").textContent =
+          "Los dos jugadores ya están listos, ya hay examen y tiempo definido. Ya pueden iniciar.";
+        document.getElementById("btnIniciar").style.display = "inline-block";
+      } else if (ambosListos && (!haySeleccion || !hayTimer)) {
+        document.getElementById("estadoListos").textContent =
+          "Los dos jugadores están listos, pero falta seleccionar examen o tiempo.";
+        document.getElementById("btnIniciar").style.display = "none";
+      } else {
+        document.getElementById("estadoListos").textContent =
+          "Esperando a que ambos jugadores estén listos.";
+        document.getElementById("btnIniciar").style.display = "none";
+      }
+    }
+
+    function iniciarCuentaRegresiva(datosSala) {
+      if (!datosSala.startTime) return;
+      if (contadorIntervalo) return;
+      if (datosSala.estado !== "iniciando") return;
+
+      contadorIntervalo = setInterval(() => {
+        const ahora = Date.now();
+        const tiempoRestante = datosSala.startTime - ahora;
+
+        if (tiempoRestante > 0) {
+          mostrarMensaje(`El examen inicia en ${Math.ceil(tiempoRestante / 1000)} segundos...`);
+          return;
+        }
+
+        clearInterval(contadorIntervalo);
+        contadorIntervalo = null;
+
+        const segundosDesdeInicio = Math.floor((ahora - datosSala.startTime) / 1000);
+
+        if (segundosDesdeInicio > 15) {
+          mostrarMensaje("El examen de esta sala ya había iniciado. No se volverá a abrir para evitar bucles.");
+          return;
+        }
+
+        mostrarMensaje("¡El examen comenzó! 🚀");
+
+        if (!redirigido && datosSala.seleccion?.ruta) {
+          redirigido = true;
+          const separador = datosSala.seleccion.ruta.includes("?") ? "&" : "?";
+          const destino = `${datosSala.seleccion.ruta}${separador}sala=${encodeURIComponent(datosSala.codigo)}`;
+          setTimeout(() => {
+            window.location.href = destino;
+          }, 700);
+        }
+      }, 250);
+    }
+
+    function escucharSala(codigo) {
+      if (ultimaSalaEscuchada === codigo) return;
+      ultimaSalaEscuchada = codigo;
+
+      const salaRef = ref(db, "salas/" + codigo);
+
+      onValue(salaRef, (snapshot) => {
+        if (!snapshot.exists()) {
+          mostrarMensaje("La sala ya no existe o fue eliminada.");
+          limpiarEstadoSalaCompleto();
+          return;
+        }
+
+        const datosSala = snapshot.val();
+        mostrarSala(datosSala);
+
+        if (datosSala.estado === "finalizado") {
+          mostrarMensaje("La sala ya terminó. Puedes crear una nueva o salir de esta.");
+          limpiarSesionLocal();
+          redirigido = true;
+          return;
+        }
+
+        if (datosSala.estado === "iniciando" && datosSala.startTime) {
+          iniciarCuentaRegresiva(datosSala);
+        }
+      });
+    }
+
+    async function restaurarSesionSiExiste() {
+      const codigoGuardado = localStorage.getItem(LS_CODIGO);
+      const jugadorGuardado = localStorage.getItem(LS_JUGADOR);
+
+      if (!codigoGuardado || !jugadorGuardado) return;
+
+      try {
+        const salaRef = ref(db, "salas/" + codigoGuardado);
+        const snapshot = await get(salaRef);
+
+        if (!snapshot.exists()) {
+          limpiarSesionLocal();
+          return;
+        }
+
+        const datosSala = snapshot.val();
+
+        if (!datosSala.jugadores?.[jugadorGuardado]) {
+          limpiarSesionLocal();
+          return;
+        }
+
+        if (datosSala.estado === "finalizado") {
+          limpiarSesionLocal();
+          mostrarMensaje("Tu sala anterior ya terminó. Crea una nueva para volver a jugar.");
+          return;
+        }
+
+        codigoSalaActual = codigoGuardado;
+        jugadorActual = jugadorGuardado;
+        redirigido = false;
+
+        document.getElementById("codigo").value = codigoGuardado;
+        escucharSala(codigoGuardado);
+        mostrarMensaje(`Reconectado a la sala <strong>${codigoGuardado}</strong> ✅`);
+      } catch (error) {
+        console.error("No se pudo restaurar la sesión:", error);
+      }
+    }
+
+    window.crearSala = async function() {
+      const nombre = document.getElementById("nombre").value.trim();
+
+      if (!nombre) {
+        alert("Escribe tu nombre");
+        return;
+      }
+
+      localStorage.setItem(LS_NOMBRE, nombre);
+
+      const codigo = generarCodigo();
+      const salaRef = ref(db, "salas/" + codigo);
+
+      try {
+        await set(salaRef, {
+          codigo: codigo,
+          host: nombre,
+          estado: "esperando",
+          startTime: null,
+          seleccion: null,
+          resultados: null,
+          jugadores: {
+            jugador1: {
+              nombre: nombre,
+              listo: false
+            }
+          },
+          timer: {
+            duracion: 0,
+            startTime: null
+          }
+        });
+
+        codigoSalaActual = codigo;
+        jugadorActual = "jugador1";
+        redirigido = false;
+        guardarSesionLocal();
+
+        if (contadorIntervalo) {
+          clearInterval(contadorIntervalo);
+          contadorIntervalo = null;
+        }
+
+        document.getElementById("codigo").value = codigo;
+        localStorage.setItem(LS_CODIGO, codigo);
+
+        mostrarMensaje(`Sala creada con éxito 🎉<br>Código: <strong>${codigo}</strong>`);
+        escucharSala(codigo);
+      } catch (error) {
+        console.error("Error al crear sala:", error);
+        alert("No se pudo crear la sala. Revisa la consola.");
+      }
+    };
+
+    window.unirseSala = async function() {
+      const nombre = document.getElementById("nombre").value.trim();
+      const codigo = document.getElementById("codigo").value.trim().toUpperCase();
+
+      if (!nombre || !codigo) {
+        alert("Escribe tu nombre y el código de sala");
+        return;
+      }
+
+      localStorage.setItem(LS_NOMBRE, nombre);
+      localStorage.setItem(LS_CODIGO, codigo);
+
+      try {
+        const salaRef = ref(db, "salas/" + codigo);
+        const snapshot = await get(salaRef);
+
+        if (!snapshot.exists()) {
+          alert("La sala no existe");
+          return;
+        }
+
+        const datosSala = snapshot.val();
+
+        if (datosSala.estado === "finalizado") {
+          alert("Esa sala ya terminó. Crea una nueva.");
+          limpiarSesionLocal();
+          return;
+        }
+
+        if (datosSala.jugadores && datosSala.jugadores.jugador2) {
+          alert("La sala ya tiene 2 jugadores");
+          return;
+        }
+
+        await update(salaRef, {
+          "jugadores/jugador2": {
+            nombre: nombre,
+            listo: false
+          }
+        });
+
+        codigoSalaActual = codigo;
+        jugadorActual = "jugador2";
+        redirigido = false;
+        guardarSesionLocal();
+
+        if (contadorIntervalo) {
+          clearInterval(contadorIntervalo);
+          contadorIntervalo = null;
+        }
+
+        mostrarMensaje(`Te uniste a la sala <strong>${codigo}</strong> 🎉`);
+        escucharSala(codigo);
+      } catch (error) {
+        console.error("Error al unirse:", error);
+        alert("No se pudo unir a la sala.");
+      }
+    };
+
+    window.marcarListo = async function() {
+      if (!codigoSalaActual || !jugadorActual) {
+        alert("Primero debes crear o unirte a una sala.");
+        return;
+      }
+
+      try {
+        const salaRef = ref(db, "salas/" + codigoSalaActual);
+
+        await update(salaRef, {
+          [`jugadores/${jugadorActual}/listo`]: true
+        });
+
+        mostrarMensaje("Te marcaste como listo ✅");
+      } catch (error) {
+        console.error("Error al marcar listo:", error);
+        alert("No se pudo marcar como listo.");
+      }
+    };
+
+    window.guardarSeleccion = async function() {
+      if (!codigoSalaActual) {
+        alert("Primero debes crear o unirte a una sala.");
+        return;
+      }
+
+      const materia = document.getElementById("materiaSelect").value;
+      const examenIndex = document.getElementById("examenSelect").value;
+      const minutos = parseInt(document.getElementById("duracionInput").value, 10);
+
+      if (!materia || examenIndex === "") {
+        alert("Selecciona una materia y un examen.");
+        return;
+      }
+
+      if (Number.isNaN(minutos) || minutos < 1) {
+        alert("Ingresa un tiempo válido en minutos.");
+        return;
+      }
+
+      const examen = examenesPorMateria[materia][examenIndex];
+
+      try {
+        const salaRef = ref(db, "salas/" + codigoSalaActual);
+
+        await update(salaRef, {
+          estado: "esperando",
+          startTime: null,
+          resultados: null,
+          seleccion: {
+            materia: materia,
+            examen: examen.nombre,
+            ruta: examen.ruta
+          },
+          timer: {
+            duracion: minutos * 60,
+            startTime: null
+          }
+        });
+
+        redirigido = false;
+        mostrarMensaje(`Examen seleccionado: ${examen.nombre} de ${materia} • ${minutos} min ✅`);
+      } catch (error) {
+        console.error("Error al guardar selección:", error);
+        alert("No se pudo guardar la selección.");
+      }
+    };
+
+    window.iniciarExamen = async function() {
+      if (!codigoSalaActual) {
+        alert("No hay sala activa.");
+        return;
+      }
+
+      try {
+        const salaRef = ref(db, "salas/" + codigoSalaActual);
+        const snapshot = await get(salaRef);
+
+        if (!snapshot.exists()) {
+          alert("La sala ya no existe.");
+          return;
+        }
+
+        const datosSala = snapshot.val();
+        const jugador1 = datosSala.jugadores?.jugador1;
+        const jugador2 = datosSala.jugadores?.jugador2;
+
+        if (!jugador1?.listo || !jugador2?.listo) {
+          alert("Ambos jugadores deben estar listos.");
+          return;
+        }
+
+        if (!datosSala.seleccion?.ruta) {
+          alert("Primero deben seleccionar materia y examen.");
+          return;
+        }
+
+        if (!datosSala.timer?.duracion) {
+          alert("Primero deben definir el tiempo del cronómetro.");
+          return;
+        }
+
+        const tiempoInicio = Date.now() + 5000;
+
+        redirigido = false;
+
+        if (contadorIntervalo) {
+          clearInterval(contadorIntervalo);
+          contadorIntervalo = null;
+        }
+
+        await update(salaRef, {
+          estado: "iniciando",
+          startTime: tiempoInicio,
+          resultados: null,
+          timer: {
+            ...datosSala.timer,
+            startTime: tiempoInicio
+          }
+        });
+      } catch (error) {
+        console.error("Error al iniciar examen:", error);
+        alert("No se pudo iniciar el examen.");
+      }
+    };
+
+    window.salirSala = async function() {
+      if (!codigoSalaActual || !jugadorActual) {
+        alert("No estás dentro de una sala.");
+        return;
+      }
+
+      try {
+        const salaRef = ref(db, "salas/" + codigoSalaActual);
+        const snapshot = await get(salaRef);
+
+        if (!snapshot.exists()) {
+          limpiarEstadoSalaCompleto();
+          mostrarMensaje("La sala ya no existía.");
+          return;
+        }
+
+        const esHost = jugadorActual === "jugador1";
+
+        if (esHost) {
+          await remove(salaRef);
+          limpiarEstadoSalaCompleto();
+          mostrarMensaje("Saliste de la sala y la sala fue eliminada.");
+          return;
+        }
+
+        await remove(ref(db, `salas/${codigoSalaActual}/jugadores/${jugadorActual}`));
+
+        const snapshotActualizado = await get(salaRef);
+        if (snapshotActualizado.exists()) {
+          const nuevaSala = snapshotActualizado.val();
+          const quedaJugador1 = !!nuevaSala.jugadores?.jugador1;
+          const quedaJugador2 = !!nuevaSala.jugadores?.jugador2;
+
+          if (!quedaJugador1 && !quedaJugador2) {
+            await remove(salaRef);
+          }
+        }
+
+        limpiarEstadoSalaCompleto();
+        mostrarMensaje("Saliste de la sala.");
+      } catch (error) {
+        console.error("Error al salir de la sala:", error);
+        alert("No se pudo salir de la sala.");
+      }
+    };
+
+    document.getElementById("materiaSelect").addEventListener("change", cargarExamenes);
+    document.getElementById("nombre").addEventListener("input", guardarNombreLocal);
+
+    document.getElementById("codigo").addEventListener("input", (e) => {
+      e.target.value = e.target.value.toUpperCase();
+      localStorage.setItem(LS_CODIGO, e.target.value.trim().toUpperCase());
+    });
+
+    window.addEventListener("load", async () => {
+      cargarDatosLocales();
+      await restaurarSesionSiExiste();
+    });
+  </script>
+</body>
+</html>
